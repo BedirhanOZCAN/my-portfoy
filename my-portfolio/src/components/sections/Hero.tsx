@@ -75,7 +75,7 @@ export default function Hero() {
             Projelerimi Gör
           </a>
           <a
-            href="https://github.com/KULLANICI_ADIN"
+            href="https://github.com/BedirhanOZCAN"
             target="_blank"
             className="px-8 py-3 bg-white/5 hover:bg-white/10 text-white border border-white/10 rounded-full font-bold transition-all hover:scale-105"
           >
