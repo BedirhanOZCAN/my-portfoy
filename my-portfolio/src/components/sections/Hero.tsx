@@ -1,6 +1,7 @@
 import { TypeAnimation } from "react-type-animation";
 import { motion, useReducedMotion } from "framer-motion";
 import { cn } from "../../utils/cn";
+import { githubProfilUrl } from "../../data/baglantilar";
 import Etiket from "../ui/Etiket";
 import Buton from "../ui/Buton";
 
@@ -131,7 +132,7 @@ export default function Hero() {
             Projelerimi Gör
           </Buton>
           <Buton
-            href="https://github.com/BedirhanOZCAN"
+            href={githubProfilUrl}
             varyant="ikincil"
             boyut="buyuk"
             className={dugmeSiniflari}
