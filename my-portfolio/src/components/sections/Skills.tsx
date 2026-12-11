@@ -1,46 +1,102 @@
 import { motion } from "framer-motion";
+import Bolum from "../ui/Bolum";
+import { cn } from "../../utils/cn";
 
-const skills = [
-  { name: "C#", level: "İleri", color: "border-purple-500" },
-  { name: ".NET Framework", level: "Orta", color: "border-purple-400" },
-  { name: "Python", level: "İleri", color: "border-yellow-500" },
-  { name: "React & Next.js", level: "Orta", color: "border-cyan-500" },
-  { name: "MSSQL & Supabase", level: "İleri", color: "border-blue-500" },
-  { name: "JavaScript", level: "İleri", color: "border-yellow-300" },
-  { name: "Tailwind CSS", level: "İleri", color: "border-cyan-400" },
-  { name: "Veri Analizi", level: "Orta", color: "border-green-500" },
+type YetenekSeviyesi = "İleri" | "Orta";
+
+type Yetenek = {
+  ad: string;
+  seviye: YetenekSeviyesi;
+};
+
+const yetenekler: Yetenek[] = [
+  { ad: "C#", seviye: "İleri" },
+  { ad: ".NET Framework", seviye: "Orta" },
+  { ad: "Python", seviye: "İleri" },
+  { ad: "React & Next.js", seviye: "Orta" },
+  { ad: "MSSQL & Supabase", seviye: "İleri" },
+  { ad: "JavaScript", seviye: "İleri" },
+  { ad: "Tailwind CSS", seviye: "İleri" },
+  { ad: "Veri Analizi", seviye: "Orta" },
 ];
+
+const seviyeStilleri: Record<YetenekSeviyesi, { kart: string; rozet: string }> = {
+  İleri: {
+    kart: "border-vurgu/50 hover:border-vurgu",
+    rozet: "border-vurgu/40 bg-vurgu/15 text-metin",
+  },
+  Orta: {
+    kart: "border-vurgu-ikincil/50 hover:border-vurgu-ikincil",
+    rozet: "border-vurgu-ikincil/40 bg-vurgu-ikincil/15 text-metin-ikincil",
+  },
+};
+
+const izgaraSiniflari = [
+  "grid grid-cols-2 gap-4",
+  "md:grid-cols-4",
+].join(" ");
+
+const kartTemelSiniflari = [
+  "flex min-w-0 flex-col items-center justify-center gap-2",
+  "rounded-xl border p-4 text-center",
+  "bg-yuzey transition-[border-color,background-color,box-shadow] duration-300",
+  "hover:bg-yuzey-vurgulu hover:shadow-kart",
+].join(" ");
+
+const yetenekAdiSiniflari = [
+  "break-words text-sm font-semibold text-metin",
+  "sm:text-base",
+].join(" ");
+
+const seviyeRozetiSiniflari = [
+  "inline-flex items-center rounded-full border",
+  "px-2.5 py-0.5 text-xs font-medium",
+].join(" ");
+
+const izgaraVaryantlari = {
+  gizli: { opacity: 0 },
+  gorunur: {
+    opacity: 1,
+    transition: { staggerChildren: 0.08 },
+  },
+};
+
+const kartVaryantlari = {
+  gizli: { opacity: 0, y: 16 },
+  gorunur: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.4 },
+  },
+};
 
 export default function Skills() {
   return (
-    <section className="py-20 px-6 max-w-5xl mx-auto">
+    <Bolum id="yetenekler" baslik="Teknoloji Yığınım">
       <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
+        variants={izgaraVaryantlari}
+        initial="gizli"
+        whileInView="gorunur"
         viewport={{ once: true }}
-        transition={{ duration: 0.5 }}
+        className={izgaraSiniflari}
       >
-        <h2 className="text-3xl font-bold text-white mb-10 border-l-4 border-blue-500 pl-4">
-          Teknoloji Yığınım
-        </h2>
+        {yetenekler.map((yetenek) => {
+          const seviyeStili = seviyeStilleri[yetenek.seviye];
 
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-          {skills.map((skill, index) => (
+          return (
             <motion.div
-              key={index}
-              initial={{ opacity: 0, scale: 0.8 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.1 }}
-              whileHover={{ scale: 1.05 }}
-              className={`bg-gray-800/50 backdrop-blur-sm border p-4 rounded-xl text-center hover:bg-gray-800 transition ${skill.color}`}
+              key={yetenek.ad}
+              variants={kartVaryantlari}
+              className={cn(kartTemelSiniflari, seviyeStili.kart)}
             >
-              <h3 className="text-white font-bold">{skill.name}</h3>
-              <span className="text-xs text-gray-400">{skill.level}</span>
+              <h3 className={yetenekAdiSiniflari}>{yetenek.ad}</h3>
+              <span className={cn(seviyeRozetiSiniflari, seviyeStili.rozet)}>
+                {yetenek.seviye}
+              </span>
             </motion.div>
-          ))}
-        </div>
+          );
+        })}
       </motion.div>
-    </section>
+    </Bolum>
   );
 }
