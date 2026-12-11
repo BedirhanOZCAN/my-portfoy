@@ -5,7 +5,7 @@ export default function Footer() {
       <div className="max-w-5xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
         <div className="text-center md:text-left">
           <h3 className="text-lg font-bold text-white mb-2">Bedirhan ÖZCAN</h3>
-          <p className="text-gray-400 text-sm">© 2025 Tüm hakları saklıdır.</p>
+          <p className="text-gray-400 text-sm">© 2026 Tüm hakları saklıdır.</p>
         </div>
 
         {/* Sosyal Medya Link Alanı (İkonlar eklenebilir) */}
@@ -21,6 +21,7 @@ export default function Footer() {
           </a>
           <a
             href="https://www.linkedin.com/in/bedirhan-özcan-87ab98332/"
+            target="_blank"
             className="text-gray-400 hover:text-blue-400 transition"
           >
             LinkedIn
