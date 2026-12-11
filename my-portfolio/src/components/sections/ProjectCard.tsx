@@ -4,41 +4,62 @@ import Etiket from "../ui/Etiket";
 
 type ProjectCardProps = {
   project: Project;
+  sira: number;
 };
 
 const kartSiniflari = [
-  "group flex h-full min-w-0 flex-col",
-  "rounded-2xl border p-6",
-  "border-kenarlik bg-yuzey",
-  "transition-[border-color,box-shadow] duration-300",
-  "hover:border-vurgu/60 hover:shadow-kart",
+  "group flex h-full min-w-0 flex-col rounded-kose",
+  "p-6",
+  "border border-kenarlik bg-yuzey",
+  "transition-colors duration-300",
+  "hover:border-vurgu/60",
+].join(" ");
+
+const siraSiniflari = [
+  "mb-2",
+  "text-vurgu",
+  "font-mono text-xs",
 ].join(" ");
 
 const baslikSiniflari = [
-  "mb-3 break-words text-xl font-bold",
-  "text-metin transition-colors",
-  "group-hover:text-vurgu",
+  "min-w-0",
+  "mb-3",
+  "text-metin",
+  "break-words text-xl font-semibold",
+  "transition-colors group-hover:text-vurgu",
 ].join(" ");
 
 const aciklamaSiniflari = [
-  "mb-6 flex-grow line-clamp-3",
-  "text-sm leading-relaxed text-metin-ikincil",
+  "flex-grow",
+  "mb-6",
+  "text-metin-ikincil",
+  "line-clamp-3 text-sm leading-relaxed",
 ].join(" ");
 
 const etiketListesiSiniflari = [
-  "mb-6 flex flex-wrap gap-2",
+  "flex flex-wrap",
+  "mb-6 gap-2",
 ].join(" ");
 
 const butonSiniflari = [
-  "mt-auto w-full",
+  "min-h-11 w-full",
+  "mt-auto",
 ].join(" ");
 
-export default function ProjectCard({ project }: ProjectCardProps) {
+export default function ProjectCard({ project, sira }: ProjectCardProps) {
   const githubUrl = project.github_url?.trim();
   const teknolojiler = project.tech_stack ?? [];
+  const siraNumarasi = String(sira).padStart(2, "0");
 
   return (
     <article className={kartSiniflari}>
+      <span
+        aria-hidden="true"
+        className={siraSiniflari}
+      >
+        {siraNumarasi}
+      </span>
+
       <h3 className={baslikSiniflari}>{project.title}</h3>
 
       <p className={aciklamaSiniflari}>{project.description}</p>
