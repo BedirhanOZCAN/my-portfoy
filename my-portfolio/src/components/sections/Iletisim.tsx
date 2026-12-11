@@ -38,7 +38,7 @@ export default function Iletisim() {
     <Bolum
       id="iletisim"
       baslik="İletişim"
-      numara="03"
+      numara="04"
     >
       <div className={kartSiniflari}>
         <p className={davetSiniflari}>
