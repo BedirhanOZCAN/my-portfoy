@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { cn } from "../../utils/cn";
 import KaydirmaIlerleme from "./KaydirmaIlerleme";
@@ -129,9 +129,17 @@ export default function Navbar() {
     return () => window.removeEventListener("keydown", escIleKapat);
   }, [acik]);
 
-  const kapatMenu = () => {
+  // Menü tıklama anında kapanınca tarayıcının hash kaydırması iptal oluyor;
+  // bu yüzden menü kapandıktan sonraki karede bölüme biz kaydırıyoruz.
+  const mobilBaglantiyaGit = (olay: MouseEvent<HTMLAnchorElement>, id: string) => {
+    olay.preventDefault();
     setAcik(false);
-    toggleRef.current?.focus();
+    requestAnimationFrame(() => {
+      document
+        .getElementById(id)
+        ?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
+      history.pushState(null, "", `#${id}`);
+    });
   };
 
   return (
@@ -206,7 +214,7 @@ export default function Navbar() {
                       mobilLinkSiniflari,
                       aktifId === id && mobilLinkAktifSiniflari,
                     )}
-                    onClick={kapatMenu}
+                    onClick={(olay) => mobilBaglantiyaGit(olay, id)}
                   >
                     {metin}
                   </a>
