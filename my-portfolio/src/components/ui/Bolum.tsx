@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { cn } from "../../utils/cn";
+import Kapsayici from "./Kapsayici";
 
 type BolumProps = {
   id: string;
@@ -9,8 +10,7 @@ type BolumProps = {
 };
 
 const bolumSiniflari = [
-  "mx-auto w-full max-w-icerik scroll-mt-navbar",
-  "px-6 py-bolum",
+  "w-full scroll-mt-navbar py-bolum",
 ].join(" ");
 
 const baslikSiniflari = [
@@ -21,8 +21,10 @@ const baslikSiniflari = [
 export default function Bolum({ id, baslik, children, className }: BolumProps) {
   return (
     <section id={id} className={cn(bolumSiniflari, className)}>
-      {baslik ? <h2 className={baslikSiniflari}>{baslik}</h2> : null}
-      {children}
+      <Kapsayici>
+        {baslik ? <h2 className={baslikSiniflari}>{baslik}</h2> : null}
+        {children}
+      </Kapsayici>
     </section>
   );
 }

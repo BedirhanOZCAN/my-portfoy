@@ -1,12 +1,13 @@
 import { baglantilar } from "../../data/baglantilar";
+import Kapsayici from "../ui/Kapsayici";
 
 const footerSiniflari = [
-  "mt-bolum border-t px-6 py-12",
+  "mt-bolum border-t py-12",
   "border-kenarlik bg-zemin",
 ].join(" ");
 
 const kapsayiciSiniflari = [
-  "mx-auto flex w-full max-w-icerik flex-col items-center justify-between gap-6",
+  "flex flex-col items-center justify-between gap-6",
   "text-center",
   "md:flex-row md:text-left",
 ].join(" ");
@@ -39,7 +40,7 @@ export default function Footer() {
 
   return (
     <footer className={footerSiniflari}>
-      <div className={kapsayiciSiniflari}>
+      <Kapsayici className={kapsayiciSiniflari}>
         <div>
           <p className={baslikSiniflari}>Bedirhan ÖZCAN</p>
           <p className={telifSiniflari}>© {guncelYil} Tüm hakları saklıdır.</p>
@@ -61,7 +62,7 @@ export default function Footer() {
             ))}
           </ul>
         </nav>
-      </div>
+      </Kapsayici>
     </footer>
   );
 }

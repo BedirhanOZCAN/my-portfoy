@@ -2,8 +2,8 @@ import { TypeAnimation } from "react-type-animation";
 import { motion, useReducedMotion } from "framer-motion";
 import { cn } from "../../utils/cn";
 import { githubProfilUrl } from "../../data/baglantilar";
-import Etiket from "../ui/Etiket";
 import Buton from "../ui/Buton";
+import Kapsayici from "../ui/Kapsayici";
 
 const cumleler = [
   "Bilgisayar Programcılığı Öğrencisiyim.",
@@ -13,7 +13,7 @@ const cumleler = [
 ];
 const kokSiniflari = [
   "relative flex min-h-[100svh] items-center justify-center overflow-hidden",
-  "px-5 pb-24 pt-28 text-center sm:px-6 sm:pt-32",
+  "pb-24 pt-28 text-center sm:pt-32",
 ].join(" ");
 const icerikSiniflari = [
   "relative z-10 mx-auto w-full",
@@ -42,8 +42,8 @@ const ortaIsikSiniflari = [
   "bg-vurgu/10 blur-[100px] sm:size-96",
 ].join(" ");
 const rozetSiniflari = [
-  "mb-6 border-vurgu/40 bg-vurgu/10",
-  "px-4 py-1.5 text-vurgu",
+  "mb-6 inline-block rounded-full border border-vurgu/30 bg-vurgu/10",
+  "px-4 py-1 text-sm font-medium uppercase tracking-widest text-vurgu",
 ].join(" ");
 const baslikSiniflari = [
   "mb-6",
@@ -100,47 +100,47 @@ export default function Hero() {
         <div className={ortaIsikSiniflari} />
       </div>
 
-      <div className={icerikSiniflari}>
-        <motion.div {...bolumGecisi(0)}>
-          <Etiket secili className={rozetSiniflari}>
-            Portföyüme Hoş Geldiniz
-          </Etiket>
-        </motion.div>
-        <motion.h1 {...bolumGecisi(1)} className={baslikSiniflari}>
-          Ben <span className={isimSiniflari}>Bedirhan Özcan</span>
-        </motion.h1>
-        <motion.div {...bolumGecisi(2)} className={yazilarSiniflari}>
-          {reduceMotion ? (
-            <span className={cumleRengiSiniflari}>{cumleler[0]}</span>
-          ) : (
-            <TypeAnimation
-              sequence={cumleler.flatMap((cumle) => [cumle, 2000])}
-              wrapper="span"
-              speed={50}
-              className={cumleRengiSiniflari}
-              repeat={Infinity}
-            />
-          )}
-        </motion.div>
-        <motion.div {...bolumGecisi(3)} className={dugmelerSiniflari}>
-          <Buton
-            href="#projeler"
-            varyant="birincil"
-            boyut="buyuk"
-            className={dugmeSiniflari}
-          >
-            Projelerimi Gör
-          </Buton>
-          <Buton
-            href={githubProfilUrl}
-            varyant="ikincil"
-            boyut="buyuk"
-            className={dugmeSiniflari}
-          >
-            GitHub Profilim
-          </Buton>
-        </motion.div>
-      </div>
+      <Kapsayici>
+        <div className={icerikSiniflari}>
+          <motion.div {...bolumGecisi(0)}>
+            <p className={rozetSiniflari}>Portföyüme Hoş Geldiniz</p>
+          </motion.div>
+          <motion.h1 {...bolumGecisi(1)} className={baslikSiniflari}>
+            Ben <span className={isimSiniflari}>Bedirhan Özcan</span>
+          </motion.h1>
+          <motion.div {...bolumGecisi(2)} className={yazilarSiniflari}>
+            {reduceMotion ? (
+              <span className={cumleRengiSiniflari}>{cumleler[0]}</span>
+            ) : (
+              <TypeAnimation
+                sequence={cumleler.flatMap((cumle) => [cumle, 2000])}
+                wrapper="span"
+                speed={50}
+                className={cumleRengiSiniflari}
+                repeat={Infinity}
+              />
+            )}
+          </motion.div>
+          <motion.div {...bolumGecisi(3)} className={dugmelerSiniflari}>
+            <Buton
+              href="#projeler"
+              varyant="birincil"
+              boyut="buyuk"
+              className={dugmeSiniflari}
+            >
+              Projelerimi Gör
+            </Buton>
+            <Buton
+              href={githubProfilUrl}
+              varyant="ikincil"
+              boyut="buyuk"
+              className={dugmeSiniflari}
+            >
+              GitHub Profilim
+            </Buton>
+          </motion.div>
+        </div>
+      </Kapsayici>
 
       <a href="#yetenekler" className={kaydirSiniflari}>
         <span>Aşağı kaydır</span>

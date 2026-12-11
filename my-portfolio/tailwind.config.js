@@ -19,7 +19,7 @@ export default {
         parlama: "0 0 24px rgb(59 130 246 / 0.3)",
         kart: "0 12px 32px rgb(0 0 0 / 0.3)",
       },
-      spacing: { bolum: "5rem", navbar: "5rem" },
+      spacing: { bolum: "5rem", navbar: "5rem", kenar: "1.5rem" },
       maxWidth: { icerik: "64rem" },
       fontFamily: { sans: ["Inter", "sans-serif"] },
     },
