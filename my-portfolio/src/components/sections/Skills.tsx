@@ -1,8 +1,9 @@
 import { motion } from "framer-motion";
-import Bolum from "../ui/Bolum";
 import { cn } from "../../utils/cn";
+import Bolum from "../ui/Bolum";
 
 type YetenekSeviyesi = "İleri" | "Orta";
+type CubukDurumu = "dolu" | "bos";
 
 type Yetenek = {
   ad: string;
@@ -20,37 +21,51 @@ const yetenekler: Yetenek[] = [
   { ad: "Veri Analizi", seviye: "Orta" },
 ];
 
-const seviyeStilleri: Record<YetenekSeviyesi, { kart: string; rozet: string }> = {
-  İleri: {
-    kart: "border-vurgu/50 hover:border-vurgu",
-    rozet: "border-vurgu/40 bg-vurgu/15 text-metin",
-  },
-  Orta: {
-    kart: "border-vurgu-ikincil/50 hover:border-vurgu-ikincil",
-    rozet: "border-vurgu-ikincil/40 bg-vurgu-ikincil/15 text-metin-ikincil",
-  },
+const seviyeCubukSayisi: Record<YetenekSeviyesi, number> = {
+  İleri: 2,
+  Orta: 1,
 };
 
-const izgaraSiniflari = [
-  "grid grid-cols-2 gap-4",
-  "md:grid-cols-4",
+const cubukIndeksleri = [1, 2] as const;
+
+const cubukDurumSiniflari: Record<CubukDurumu, string> = {
+  dolu: "bg-vurgu",
+  bos: "bg-kenarlik",
+};
+
+const listeSiniflari = [
+  "grid grid-cols-1",
+  "md:grid-cols-2 md:gap-x-12",
 ].join(" ");
 
-const kartTemelSiniflari = [
-  "flex min-w-0 flex-col items-center justify-center gap-2",
-  "rounded-xl border p-4 text-center",
-  "bg-yuzey transition-[border-color,background-color,box-shadow] duration-300",
-  "hover:bg-yuzey-vurgulu hover:shadow-kart",
+const satirSiniflari = [
+  "flex items-center justify-between gap-4",
+  "border-b border-kenarlik py-4",
 ].join(" ");
 
 const yetenekAdiSiniflari = [
-  "break-words text-sm font-semibold text-metin",
-  "sm:text-base",
+  "min-w-0",
+  "text-metin",
+  "font-medium break-words",
 ].join(" ");
 
-const seviyeRozetiSiniflari = [
-  "inline-flex items-center rounded-full border",
-  "px-2.5 py-0.5 text-xs font-medium",
+const seviyeAlaniSiniflari = [
+  "flex shrink-0 items-center",
+  "gap-3",
+].join(" ");
+
+const seviyeMetniSiniflari = [
+  "text-metin-soluk",
+  "font-mono text-xs",
+].join(" ");
+
+const gostergeSiniflari = [
+  "flex items-center",
+  "gap-1",
+].join(" ");
+
+const cubukTemelSiniflari = [
+  "h-1.5 w-6 rounded-kose",
 ].join(" ");
 
 const izgaraVaryantlari = {
@@ -61,7 +76,7 @@ const izgaraVaryantlari = {
   },
 };
 
-const kartVaryantlari = {
+const satirVaryantlari = {
   gizli: { opacity: 0, y: 16 },
   gorunur: {
     opacity: 1,
@@ -72,27 +87,52 @@ const kartVaryantlari = {
 
 export default function Skills() {
   return (
-    <Bolum id="yetenekler" baslik="Teknoloji Yığınım">
+    <Bolum
+      id="yetenekler"
+      baslik="Teknoloji Yığınım"
+      numara="01"
+    >
       <motion.div
         variants={izgaraVaryantlari}
         initial="gizli"
         whileInView="gorunur"
         viewport={{ once: true }}
-        className={izgaraSiniflari}
+        className={listeSiniflari}
       >
         {yetenekler.map((yetenek) => {
-          const seviyeStili = seviyeStilleri[yetenek.seviye];
+          const doluSayisi = seviyeCubukSayisi[yetenek.seviye];
 
           return (
             <motion.div
               key={yetenek.ad}
-              variants={kartVaryantlari}
-              className={cn(kartTemelSiniflari, seviyeStili.kart)}
+              variants={satirVaryantlari}
+              className={satirSiniflari}
             >
-              <h3 className={yetenekAdiSiniflari}>{yetenek.ad}</h3>
-              <span className={cn(seviyeRozetiSiniflari, seviyeStili.rozet)}>
-                {yetenek.seviye}
-              </span>
+              <span className={yetenekAdiSiniflari}>{yetenek.ad}</span>
+
+              <div className={seviyeAlaniSiniflari}>
+                <span className={seviyeMetniSiniflari}>{yetenek.seviye}</span>
+
+                <div
+                  aria-hidden="true"
+                  className={gostergeSiniflari}
+                >
+                  {cubukIndeksleri.map((indeks) => {
+                    const durum: CubukDurumu =
+                      indeks <= doluSayisi ? "dolu" : "bos";
+
+                    return (
+                      <span
+                        key={indeks}
+                        className={cn(
+                          cubukTemelSiniflari,
+                          cubukDurumSiniflari[durum],
+                        )}
+                      />
+                    );
+                  })}
+                </div>
+              </div>
             </motion.div>
           );
         })}

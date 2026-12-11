@@ -9,29 +9,37 @@ const butonVaryantlari: Record<BaglantiId, "birincil" | "ikincil"> = {
 };
 
 const kartSiniflari = [
-  "rounded-2xl border p-6",
-  "border-kenarlik bg-yuzey",
+  "rounded-kose",
+  "p-6",
+  "border border-kenarlik bg-yuzey",
   "sm:p-8",
 ].join(" ");
 
 const davetSiniflari = [
-  "mb-6 max-w-2xl",
-  "text-base leading-relaxed text-metin-ikincil",
+  "max-w-2xl",
+  "mb-6",
+  "text-metin-ikincil",
+  "text-base leading-relaxed",
 ].join(" ");
 
 const baglantiGrubuSiniflari = [
-  "flex flex-col gap-3",
+  "flex flex-col",
+  "gap-3",
   "sm:flex-row sm:flex-wrap",
 ].join(" ");
 
 const butonSiniflari = [
-  "w-full",
+  "min-h-11 w-full",
   "sm:w-auto",
 ].join(" ");
 
 export default function Iletisim() {
   return (
-    <Bolum id="iletisim" baslik="İletişim">
+    <Bolum
+      id="iletisim"
+      baslik="İletişim"
+      numara="03"
+    >
       <div className={kartSiniflari}>
         <p className={davetSiniflari}>
           Projelerim hakkında konuşmak veya benimle iletişime geçmek için
