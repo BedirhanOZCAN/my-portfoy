@@ -2,6 +2,7 @@ import Navbar from "../components/sections/Navbar";
 import Hero from "../components/sections/Hero";
 import Skills from "../components/sections/Skills";
 import Projects from "../components/sections/Projects";
+import Blog from "../components/sections/Blog";
 import Iletisim from "../components/sections/Iletisim";
 import Footer from "../components/sections/Footer";
 
@@ -18,6 +19,7 @@ function Home() {
         <Hero />
         <Skills />
         <Projects />
+        <Blog />
         <Iletisim />
       </main>
       <Footer />

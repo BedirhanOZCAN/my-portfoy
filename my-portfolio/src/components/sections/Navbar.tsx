@@ -8,6 +8,7 @@ const menuBaglantilari: { id: string; metin: string }[] = [
   { id: "hero", metin: "Ana Sayfa" },
   { id: "yetenekler", metin: "Yetenekler" },
   { id: "projeler", metin: "Projeler" },
+  { id: "blog", metin: "Blog" },
   { id: "iletisim", metin: "İletişim" },
 ];
 
