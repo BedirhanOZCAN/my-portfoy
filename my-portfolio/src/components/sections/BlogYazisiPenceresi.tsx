@@ -87,6 +87,7 @@ const markdownKodBlokSiniflari = [
   "mb-5 overflow-x-auto rounded-kose",
   "border border-kenarlik bg-yuzey p-4",
   "font-mono text-sm",
+  "[&_code]:bg-transparent [&_code]:p-0",
 ].join(" ");
 
 const markdownCizgiSiniflari = [
@@ -127,7 +128,7 @@ export default function BlogYazisiPenceresi({
 
   const arkaPlanaTiklandi = (olay: MouseEvent<HTMLDialogElement>) => {
     if (olay.target === olay.currentTarget) {
-      onKapat();
+      pencereRef.current?.close();
     }
   };
 
@@ -144,7 +145,7 @@ export default function BlogYazisiPenceresi({
           <Buton
             varyant="hayalet"
             aria-label="Yazıyı kapat"
-            onClick={onKapat}
+            onClick={() => pencereRef.current?.close()}
             autoFocus
           >
             Kapat
