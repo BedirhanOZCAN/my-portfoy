@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { cn } from "../../utils/cn";
+import Kapsayici from "../ui/Kapsayici";
 import KaydirmaIlerleme from "./KaydirmaIlerleme";
 
 const menuBaglantilari: { id: string; metin: string }[] = [
@@ -12,12 +13,12 @@ const menuBaglantilari: { id: string; metin: string }[] = [
 
 const kokSiniflari = [
   "fixed inset-x-0 top-0 z-50 border-b border-kenarlik/60",
-  "px-4 py-3 text-metin backdrop-blur-xl transition-colors sm:px-6",
+  "py-3 text-metin backdrop-blur-xl transition-colors",
   "focus-within:bg-zemin/95",
 ].join(" ");
 const kaydirilmisHeaderSiniflari = "bg-zemin/95 shadow-kart";
 const icerikSiniflari = [
-  "mx-auto flex max-w-icerik items-center justify-between",
+  "flex items-center justify-between",
   "gap-4",
 ].join(" ");
 const logoSiniflari = [
@@ -37,11 +38,11 @@ const linkDurumSiniflari: Record<"aktif" | "pasif", string> = {
 };
 const mobilPanelSiniflari = [
   "absolute inset-x-0 top-full border-b border-kenarlik",
-  "bg-zemin/95 px-4 py-3 shadow-kart",
+  "bg-zemin/95 py-3 shadow-kart",
   "md:hidden",
 ].join(" ");
 const mobilNavSiniflari = [
-  "mx-auto flex max-w-icerik flex-col",
+  "flex flex-col",
   "gap-1",
 ].join(" ");
 const mobilLinkSiniflari = [
@@ -148,7 +149,7 @@ export default function Navbar() {
       <header
         className={cn(kokSiniflari, kaydirildi && kaydirilmisHeaderSiniflari)}
       >
-        <div className={icerikSiniflari}>
+        <Kapsayici className={icerikSiniflari}>
           <a
             href="#hero"
             className={logoSiniflari}
@@ -192,7 +193,7 @@ export default function Navbar() {
               ))}
             </span>
           </button>
-        </div>
+        </Kapsayici>
         <AnimatePresence initial={false}>
           {acik && (
             <motion.div
@@ -204,22 +205,24 @@ export default function Navbar() {
               exit={{ opacity: 0, height: 0 }}
               transition={{ duration: reduceMotion ? 0 : 0.2 }}
             >
-              <nav aria-label="Mobil menü" className={mobilNavSiniflari}>
-                {menuBaglantilari.map(({ id, metin }) => (
-                  <a
-                    key={id}
-                    href={`#${id}`}
-                    aria-current={aktifId === id ? "true" : undefined}
-                    className={cn(
-                      mobilLinkSiniflari,
-                      aktifId === id && mobilLinkAktifSiniflari,
-                    )}
-                    onClick={(olay) => mobilBaglantiyaGit(olay, id)}
-                  >
-                    {metin}
-                  </a>
-                ))}
-              </nav>
+              <Kapsayici>
+                <nav aria-label="Mobil menü" className={mobilNavSiniflari}>
+                  {menuBaglantilari.map(({ id, metin }) => (
+                    <a
+                      key={id}
+                      href={`#${id}`}
+                      aria-current={aktifId === id ? "true" : undefined}
+                      className={cn(
+                        mobilLinkSiniflari,
+                        aktifId === id && mobilLinkAktifSiniflari,
+                      )}
+                      onClick={(olay) => mobilBaglantiyaGit(olay, id)}
+                    >
+                      {metin}
+                    </a>
+                  ))}
+                </nav>
+              </Kapsayici>
             </motion.div>
           )}
         </AnimatePresence>
