@@ -6,13 +6,13 @@ type EtiketProps = HTMLAttributes<HTMLSpanElement> & {
 };
 
 const temelSiniflar = [
-  "inline-flex items-center rounded-full border px-3 py-1 text-xs font-medium",
-  "transition-colors",
+  "inline-flex items-center rounded-kose border px-2.5 py-1",
+  "font-mono text-xs",
 ].join(" ");
 
 const durumSiniflari: Record<"secili" | "varsayilan", string> = {
-  secili: "border-vurgu/60 bg-vurgu/15 text-metin",
-  varsayilan: "border-kenarlik bg-yuzey text-metin-ikincil",
+  secili: "border-vurgu/60 bg-vurgu/10 text-vurgu",
+  varsayilan: "border-kenarlik bg-transparent text-metin-ikincil",
 };
 
 export default function Etiket({ secili = false, className, ...props }: EtiketProps) {

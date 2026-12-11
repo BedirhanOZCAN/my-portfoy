@@ -15,21 +15,25 @@ type ButonProps = OrtakProps &
     | ({ href?: undefined } & ButtonHTMLAttributes<HTMLButtonElement>));
 
 const temelSiniflar = [
-  "inline-flex items-center justify-center rounded-lg font-semibold transition-colors",
+  "inline-flex items-center justify-center rounded-kose",
+  "font-mono text-sm font-medium tracking-wide transition-colors",
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vurgu",
   "focus-visible:ring-offset-2 focus-visible:ring-offset-zemin",
   "disabled:pointer-events-none disabled:opacity-50",
 ].join(" ");
 
 const varyantSiniflari: Record<Varyant, string> = {
-  birincil: "bg-vurgu text-metin shadow-parlama hover:bg-vurgu-koyu",
-  ikincil: "border border-kenarlik bg-yuzey text-metin hover:bg-yuzey-vurgulu",
-  hayalet: "text-metin-ikincil hover:bg-yuzey hover:text-metin",
+  birincil: ["bg-vurgu text-vurgu-ustu", "hover:bg-vurgu-koyu"].join(" "),
+  ikincil: [
+    "border border-kenarlik bg-transparent text-metin",
+    "hover:border-vurgu hover:text-vurgu",
+  ].join(" "),
+  hayalet: ["text-metin-ikincil", "hover:bg-yuzey hover:text-metin"].join(" "),
 };
 
 const boyutSiniflari: Record<Boyut, string> = {
-  normal: "gap-2 px-4 py-2 text-sm",
-  buyuk: "gap-2 px-6 py-3 text-base",
+  normal: "gap-2 px-4 py-2",
+  buyuk: "gap-2 px-6 py-3 text-sm",
 };
 
 export default function Buton({
@@ -38,7 +42,12 @@ export default function Buton({
   className,
   ...props
 }: ButonProps) {
-  const siniflar = cn(temelSiniflar, varyantSiniflari[varyant], boyutSiniflari[boyut], className);
+  const siniflar = cn(
+    temelSiniflar,
+    varyantSiniflari[varyant],
+    boyutSiniflari[boyut],
+    className,
+  );
 
   if (props.href !== undefined) {
     const disBaglanti = /^https?:\/\//i.test(props.href);
