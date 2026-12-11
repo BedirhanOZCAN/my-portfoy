@@ -12,33 +12,33 @@ const menuBaglantilari: { id: string; metin: string }[] = [
 ];
 
 const kokSiniflari = [
-  "fixed inset-x-0 top-0 z-50 border-b border-kenarlik/60",
-  "py-3 text-metin backdrop-blur-xl transition-colors",
-  "focus-within:bg-zemin/95",
+  "fixed inset-x-0 top-0 z-50 border-b border-transparent",
+  "py-3 text-metin transition-colors",
 ].join(" ");
-const kaydirilmisHeaderSiniflari = "bg-zemin/95 shadow-kart";
+const kaydirilmisHeaderSiniflari = "border-kenarlik bg-zemin";
 const icerikSiniflari = [
   "flex items-center justify-between",
   "gap-4",
 ].join(" ");
 const logoSiniflari = [
-  "rounded-md bg-gradient-to-r from-vurgu to-vurgu-ikincil bg-clip-text",
-  "text-lg font-bold tracking-tight text-transparent sm:text-xl",
+  "flex items-center gap-2 rounded-kose",
+  "font-mono text-sm font-semibold text-metin sm:text-base",
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vurgu",
 ].join(" ");
+const logoKaresiSiniflari = ["size-2 bg-vurgu"].join(" ");
 const masaustuSiniflari = ["hidden items-center gap-1", "md:flex"].join(" ");
 const linkOrtakSiniflari = [
-  "rounded-lg px-3 py-2",
-  "text-sm font-medium transition-colors",
+  "rounded-kose px-3 py-3",
+  "font-mono text-xs uppercase tracking-wider transition-colors",
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vurgu",
 ].join(" ");
 const linkDurumSiniflari: Record<"aktif" | "pasif", string> = {
-  aktif: "bg-yuzey-vurgulu text-metin",
-  pasif: "text-metin-ikincil hover:bg-yuzey hover:text-metin",
+  aktif: "text-vurgu",
+  pasif: "text-metin-ikincil hover:text-metin",
 };
 const mobilPanelSiniflari = [
   "absolute inset-x-0 top-full border-b border-kenarlik",
-  "bg-zemin/95 py-3 shadow-kart",
+  "bg-zemin py-3",
   "md:hidden",
 ].join(" ");
 const mobilNavSiniflari = [
@@ -46,14 +46,14 @@ const mobilNavSiniflari = [
   "gap-1",
 ].join(" ");
 const mobilLinkSiniflari = [
-  "flex min-h-11 items-center rounded-lg px-4 py-3",
-  "text-base font-medium text-metin-ikincil transition-colors",
+  "flex min-h-11 items-center rounded-kose px-4 py-3",
+  "font-mono text-base text-metin-ikincil transition-colors",
   "hover:bg-yuzey hover:text-metin",
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vurgu",
 ].join(" ");
-const mobilLinkAktifSiniflari = "bg-yuzey text-metin";
+const mobilLinkAktifSiniflari = "bg-yuzey text-vurgu";
 const toggleSiniflari = [
-  "inline-flex size-11 items-center justify-center rounded-lg",
+  "inline-flex size-11 items-center justify-center rounded-kose",
   "text-metin transition-colors hover:bg-yuzey",
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vurgu",
   "md:hidden",
@@ -155,6 +155,10 @@ export default function Navbar() {
             className={logoSiniflari}
             aria-label="Bedirhan ÖZCAN, ana sayfa"
           >
+            <span
+              aria-hidden="true"
+              className={logoKaresiSiniflari}
+            />
             Bedirhan ÖZCAN
           </a>
           <nav aria-label="Ana menü" className={masaustuSiniflari}>

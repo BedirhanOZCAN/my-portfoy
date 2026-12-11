@@ -1,10 +1,11 @@
+import { lazy, Suspense } from "react";
 import { TypeAnimation } from "react-type-animation";
 import { motion, useReducedMotion } from "framer-motion";
-import { cn } from "../../utils/cn";
 import { githubProfilUrl } from "../../data/baglantilar";
 import Buton from "../ui/Buton";
 import Kapsayici from "../ui/Kapsayici";
 
+const VeriBulutu = lazy(() => import("./VeriBulutu"));
 const cumleler = [
   "Bilgisayar Programcılığı Öğrencisiyim.",
   "Full Stack Geliştiriciyim.",
@@ -12,34 +13,20 @@ const cumleler = [
   "C# & Python Dillerinde Kendimi Geliştiriyorum.",
 ];
 const kokSiniflari = [
-  "relative flex min-h-[100svh] items-center justify-center overflow-hidden",
-  "pb-24 pt-28 text-center sm:pt-32",
+  "relative flex min-h-[100svh] items-center overflow-hidden",
+  "pb-24 pt-28 sm:pt-32",
 ].join(" ");
 const icerikSiniflari = [
-  "relative z-10 mx-auto w-full",
-  "max-w-4xl",
+  "relative z-10 grid items-center gap-8",
+  "lg:grid-cols-2 lg:gap-10",
 ].join(" ");
-const izSiniflari = [
-  "pointer-events-none absolute inset-0",
-  "overflow-hidden",
+const bulutSiniflari = [
+  "pointer-events-none absolute inset-0 z-0 opacity-30",
+  "lg:relative lg:inset-auto lg:h-[30rem] lg:opacity-100",
 ].join(" ");
-const izgaraSiniflari = ["absolute inset-0", "bg-grid-white opacity-70"].join(" ");
-const isikOrtakSiniflari = [
-  "absolute rounded-full",
-  "blur-[100px] sm:blur-[130px]",
-].join(" ");
-const solIsikKonumSiniflari = [
-  "-left-24 top-12 size-72 bg-vurgu/20",
-  "sm:size-[30rem]",
-].join(" ");
-const sagIsikKonumSiniflari = [
-  "-right-28 bottom-0 size-72 bg-vurgu-ikincil/20",
-  "sm:size-[32rem]",
-].join(" ");
-const ortaIsikSiniflari = [
-  "absolute left-1/2 top-1/2 size-56",
-  "-translate-x-1/2 -translate-y-1/2 rounded-full",
-  "bg-vurgu/10 blur-[100px] sm:size-96",
+const metinSiniflari = [
+  "relative z-10",
+  "text-left",
 ].join(" ");
 const rozetSiniflari = [
   "mb-6 inline-block rounded-full border border-vurgu/30 bg-vurgu/10",
@@ -47,81 +34,107 @@ const rozetSiniflari = [
 ].join(" ");
 const baslikSiniflari = [
   "mb-6",
-  "text-4xl font-extrabold tracking-tight text-metin",
-  "sm:text-6xl md:text-7xl",
+  "text-4xl font-semibold leading-[1.05] tracking-tight",
+  "sm:text-6xl lg:text-7xl",
+].join(" ");
+const benSiniflari = [
+  "text-metin-ikincil",
 ].join(" ");
 const isimSiniflari = [
-  "bg-gradient-to-r from-vurgu to-vurgu-ikincil",
-  "bg-clip-text text-transparent",
+  "text-metin",
 ].join(" ");
 const yazilarSiniflari = [
-  "mx-auto mb-9 flex min-h-[5rem] max-w-3xl",
-  "items-center justify-center",
-  "text-xl font-bold leading-snug text-metin-ikincil",
-  "sm:min-h-[4rem] sm:text-3xl md:text-4xl",
+  "mb-9 flex min-h-[5rem] items-start",
+  "font-mono text-lg leading-snug text-metin",
+  "sm:text-xl md:text-2xl",
 ].join(" ");
-const cumleRengiSiniflari = "text-vurgu";
+const isaretSiniflari = [
+  "mr-2 text-vurgu",
+].join(" ");
+const imlecSiniflari = [
+  "inline-block h-[1.1em] w-[0.6ch] align-middle",
+  "ml-1 bg-vurgu animate-imlec",
+].join(" ");
 const dugmelerSiniflari = [
-  "mx-auto flex w-full max-w-sm flex-col justify-center",
-  "gap-3 sm:max-w-none sm:flex-row sm:gap-4",
+  "flex w-full flex-col gap-3",
+  "sm:w-auto sm:flex-row sm:gap-4",
 ].join(" ");
-const dugmeSiniflari = ["w-full", "sm:w-auto"].join(" ");
+const dugmeSiniflari = [
+  "w-full sm:w-auto",
+].join(" ");
 const kaydirSiniflari = [
-  "absolute bottom-7 left-1/2 flex -translate-x-1/2 flex-col items-center",
-  "gap-2 text-xs font-medium tracking-wide text-metin-soluk",
-  "transition-colors hover:text-metin",
+  "absolute bottom-7 left-1/2 flex min-h-11 -translate-x-1/2 flex-col",
+  "items-center justify-center gap-2 font-mono text-xs tracking-wide",
+  "text-metin-soluk transition-colors hover:text-metin",
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vurgu",
   "focus-visible:ring-offset-4 focus-visible:ring-offset-zemin",
 ].join(" ");
-const okSiniflari = "size-5";
+const okSiniflari = [
+  "size-5",
+].join(" ");
 
 export default function Hero() {
   const reduceMotion = useReducedMotion();
   const bolumGecisi = (sira: number) => ({
     initial: reduceMotion ? false : { opacity: 0, y: 18 },
     animate: { opacity: 1, y: 0 },
-    transition: { duration: reduceMotion ? 0 : 0.55, delay: reduceMotion ? 0 : sira * 0.14 },
+    transition: {
+      duration: reduceMotion ? 0 : 0.55,
+      delay: reduceMotion ? 0 : sira * 0.14,
+    },
   });
 
   return (
-    <section id="hero" className={kokSiniflari}>
-      <div className={izSiniflari} aria-hidden="true">
-        <div className={izgaraSiniflari} />
-        <motion.div
-          className={cn(isikOrtakSiniflari, solIsikKonumSiniflari)}
-          animate={reduceMotion ? undefined : { x: [0, 35, -15, 0], y: [0, 25, 45, 0], scale: [1, 1.08, 0.96, 1] }}
-          transition={reduceMotion ? undefined : { duration: 22, repeat: Infinity, ease: "easeInOut" }}
-        />
-        <motion.div
-          className={cn(isikOrtakSiniflari, sagIsikKonumSiniflari)}
-          animate={reduceMotion ? undefined : { x: [0, -30, 20, 0], y: [0, -25, -40, 0], scale: [1, 0.94, 1.07, 1] }}
-          transition={reduceMotion ? undefined : { duration: 27, repeat: Infinity, ease: "easeInOut" }}
-        />
-        <div className={ortaIsikSiniflari} />
-      </div>
-
-      <Kapsayici>
-        <div className={icerikSiniflari}>
+    <section
+      id="hero"
+      className={kokSiniflari}
+    >
+      <Kapsayici className={icerikSiniflari}>
+        <div className={metinSiniflari}>
           <motion.div {...bolumGecisi(0)}>
-            <p className={rozetSiniflari}>Portföyüme Hoş Geldiniz</p>
+            <p className={rozetSiniflari}>
+              Portföyüme Hoş Geldiniz
+            </p>
           </motion.div>
-          <motion.h1 {...bolumGecisi(1)} className={baslikSiniflari}>
-            Ben <span className={isimSiniflari}>Bedirhan Özcan</span>
+          <motion.h1
+            {...bolumGecisi(1)}
+            className={baslikSiniflari}
+          >
+            <span className={benSiniflari}>Ben </span>
+            <span className={isimSiniflari}>Bedirhan Özcan</span>
           </motion.h1>
-          <motion.div {...bolumGecisi(2)} className={yazilarSiniflari}>
+          <motion.div
+            {...bolumGecisi(2)}
+            className={yazilarSiniflari}
+          >
+            <span
+              aria-hidden="true"
+              className={isaretSiniflari}
+            >
+              &gt;
+            </span>
             {reduceMotion ? (
-              <span className={cumleRengiSiniflari}>{cumleler[0]}</span>
+              <span>{cumleler[0]}</span>
             ) : (
-              <TypeAnimation
-                sequence={cumleler.flatMap((cumle) => [cumle, 2000])}
-                wrapper="span"
-                speed={50}
-                className={cumleRengiSiniflari}
-                repeat={Infinity}
-              />
+              <>
+                <TypeAnimation
+                  sequence={cumleler.flatMap((cumle) => [cumle, 2000])}
+                  wrapper="span"
+                  speed={50}
+                  repeat={Infinity}
+                  cursor={false}
+                />
+                <span
+                  aria-hidden="true"
+                  className={imlecSiniflari}
+                />
+              </>
             )}
           </motion.div>
-          <motion.div {...bolumGecisi(3)} className={dugmelerSiniflari}>
+          <motion.div
+            {...bolumGecisi(3)}
+            className={dugmelerSiniflari}
+          >
             <Buton
               href="#projeler"
               varyant="birincil"
@@ -140,9 +153,14 @@ export default function Hero() {
             </Buton>
           </motion.div>
         </div>
+        <Suspense fallback={null}>
+          <VeriBulutu className={bulutSiniflari} />
+        </Suspense>
       </Kapsayici>
-
-      <a href="#yetenekler" className={kaydirSiniflari}>
+      <a
+        href="#yetenekler"
+        className={kaydirSiniflari}
+      >
         <span>Aşağı kaydır</span>
         <motion.svg
           aria-hidden="true"
@@ -152,7 +170,11 @@ export default function Hero() {
           strokeWidth="1.8"
           className={okSiniflari}
           animate={reduceMotion ? undefined : { y: [0, 5, 0] }}
-          transition={reduceMotion ? undefined : { duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
+          transition={
+            reduceMotion
+              ? undefined
+              : { duration: 1.6, repeat: Infinity, ease: "easeInOut" }
+          }
         >
           <path
             strokeLinecap="round"
