@@ -2,30 +2,42 @@
 @tailwind components;
 @tailwind utilities;
 
-/* src/index.css dosyasının en altına ekle */
+@layer base {
+  body {
+    @apply bg-zemin font-sans text-metin antialiased;
+  }
 
-/* Hafif Grid Arka Plan Deseni */
-.bg-grid-white {
-  background-size: 40px 40px;
-  background-image: linear-gradient(
-      to right,
-      rgba(255, 255, 255, 0.05) 1px,
-      transparent 1px
-    ),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  ::selection {
+    background-color: theme("colors.vurgu");
+    color: theme("colors.vurgu-ustu");
+  }
 }
 
-/* Sayfa Kaydırma Çubuğu (Scrollbar) Güzelleştirme */
-::-webkit-scrollbar {
-  width: 10px;
+:root {
+  --renk-zemin: theme("colors.zemin");
+  --renk-metin: theme("colors.metin");
+  --renk-metin-soluk: theme("colors.metin-soluk");
+  --renk-vurgu: theme("colors.vurgu");
+  --renk-kenarlik: theme("colors.kenarlik");
 }
-::-webkit-scrollbar-track {
-  background: #0a0a0a;
-}
+
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: theme("colors.zemin"); }
 ::-webkit-scrollbar-thumb {
-  background: #333;
-  border-radius: 5px;
+  background: theme("colors.kenarlik");
+  border-radius: theme("borderRadius.kose");
 }
-::-webkit-scrollbar-thumb:hover {
-  background: #3b82f6; /* Mavi hover efekti */
+::-webkit-scrollbar-thumb:hover { background: theme("colors.vurgu"); }
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
 }

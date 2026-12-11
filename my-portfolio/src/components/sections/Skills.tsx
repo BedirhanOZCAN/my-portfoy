@@ -1,46 +1,142 @@
 import { motion } from "framer-motion";
+import { cn } from "../../utils/cn";
+import Bolum from "../ui/Bolum";
 
-const skills = [
-  { name: "C#", level: "İleri", color: "border-purple-500" },
-  { name: ".NET Framework", level: "Orta", color: "border-purple-400" },
-  { name: "Python", level: "İleri", color: "border-yellow-500" },
-  { name: "React & Next.js", level: "Orta", color: "border-cyan-500" },
-  { name: "MSSQL & Supabase", level: "İleri", color: "border-blue-500" },
-  { name: "JavaScript", level: "İleri", color: "border-yellow-300" },
-  { name: "Tailwind CSS", level: "İleri", color: "border-cyan-400" },
-  { name: "Veri Analizi", level: "Orta", color: "border-green-500" },
+type YetenekSeviyesi = "İleri" | "Orta";
+type CubukDurumu = "dolu" | "bos";
+
+type Yetenek = {
+  ad: string;
+  seviye: YetenekSeviyesi;
+};
+
+const yetenekler: Yetenek[] = [
+  { ad: "C#", seviye: "İleri" },
+  { ad: ".NET Framework", seviye: "Orta" },
+  { ad: "Python", seviye: "İleri" },
+  { ad: "React & Next.js", seviye: "Orta" },
+  { ad: "MSSQL & Supabase", seviye: "İleri" },
+  { ad: "JavaScript", seviye: "İleri" },
+  { ad: "Tailwind CSS", seviye: "İleri" },
+  { ad: "Veri Analizi", seviye: "Orta" },
 ];
+
+const seviyeCubukSayisi: Record<YetenekSeviyesi, number> = {
+  İleri: 2,
+  Orta: 1,
+};
+
+const cubukIndeksleri = [1, 2] as const;
+
+const cubukDurumSiniflari: Record<CubukDurumu, string> = {
+  dolu: "bg-vurgu",
+  bos: "bg-kenarlik",
+};
+
+const listeSiniflari = [
+  "grid grid-cols-1",
+  "md:grid-cols-2 md:gap-x-12",
+].join(" ");
+
+const satirSiniflari = [
+  "flex items-center justify-between gap-4",
+  "border-b border-kenarlik py-4",
+].join(" ");
+
+const yetenekAdiSiniflari = [
+  "min-w-0",
+  "text-metin",
+  "font-medium break-words",
+].join(" ");
+
+const seviyeAlaniSiniflari = [
+  "flex shrink-0 items-center",
+  "gap-3",
+].join(" ");
+
+const seviyeMetniSiniflari = [
+  "text-metin-soluk",
+  "font-mono text-xs",
+].join(" ");
+
+const gostergeSiniflari = [
+  "flex items-center",
+  "gap-1",
+].join(" ");
+
+const cubukTemelSiniflari = [
+  "h-1.5 w-6 rounded-kose",
+].join(" ");
+
+const izgaraVaryantlari = {
+  gizli: { opacity: 0 },
+  gorunur: {
+    opacity: 1,
+    transition: { staggerChildren: 0.08 },
+  },
+};
+
+const satirVaryantlari = {
+  gizli: { opacity: 0, y: 16 },
+  gorunur: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.4 },
+  },
+};
 
 export default function Skills() {
   return (
-    <section className="py-20 px-6 max-w-5xl mx-auto">
+    <Bolum
+      id="yetenekler"
+      baslik="Teknoloji Yığınım"
+      numara="01"
+    >
       <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
+        variants={izgaraVaryantlari}
+        initial="gizli"
+        whileInView="gorunur"
         viewport={{ once: true }}
-        transition={{ duration: 0.5 }}
+        className={listeSiniflari}
       >
-        <h2 className="text-3xl font-bold text-white mb-10 border-l-4 border-blue-500 pl-4">
-          Teknoloji Yığınım
-        </h2>
+        {yetenekler.map((yetenek) => {
+          const doluSayisi = seviyeCubukSayisi[yetenek.seviye];
 
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-          {skills.map((skill, index) => (
+          return (
             <motion.div
-              key={index}
-              initial={{ opacity: 0, scale: 0.8 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.1 }}
-              whileHover={{ scale: 1.05 }}
-              className={`bg-gray-800/50 backdrop-blur-sm border p-4 rounded-xl text-center hover:bg-gray-800 transition ${skill.color}`}
+              key={yetenek.ad}
+              variants={satirVaryantlari}
+              className={satirSiniflari}
             >
-              <h3 className="text-white font-bold">{skill.name}</h3>
-              <span className="text-xs text-gray-400">{skill.level}</span>
+              <span className={yetenekAdiSiniflari}>{yetenek.ad}</span>
+
+              <div className={seviyeAlaniSiniflari}>
+                <span className={seviyeMetniSiniflari}>{yetenek.seviye}</span>
+
+                <div
+                  aria-hidden="true"
+                  className={gostergeSiniflari}
+                >
+                  {cubukIndeksleri.map((indeks) => {
+                    const durum: CubukDurumu =
+                      indeks <= doluSayisi ? "dolu" : "bos";
+
+                    return (
+                      <span
+                        key={indeks}
+                        className={cn(
+                          cubukTemelSiniflari,
+                          cubukDurumSiniflari[durum],
+                        )}
+                      />
+                    );
+                  })}
+                </div>
+              </div>
             </motion.div>
-          ))}
-        </div>
+          );
+        })}
       </motion.div>
-    </section>
+    </Bolum>
   );
 }
