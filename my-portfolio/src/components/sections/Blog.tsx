@@ -1,7 +1,8 @@
-import { Suspense, lazy, useSyncExternalStore } from "react";
+import { Suspense, lazy, useState, useSyncExternalStore } from "react";
 import { motion } from "framer-motion";
 import { blogYazilari, blogYazisiBul } from "../../data/blog";
 import Bolum from "../ui/Bolum";
+import BlogEtiketFiltresi from "./BlogEtiketFiltresi";
 import BlogKarti from "./BlogKarti";
 
 const BlogYazisiPenceresi = lazy(() => import("./BlogYazisiPenceresi"));
@@ -78,10 +79,27 @@ function hashdenSlugCikar(hash: string): string | null {
   }
 }
 
+const tumEtiketler: string[] = Array.from(
+  new Set(blogYazilari.flatMap((blogYazisi) => blogYazisi.etiketler)),
+).sort((birinci, ikinci) => birinci.localeCompare(ikinci, "tr-TR"));
+
 export default function Blog() {
+  const [seciliEtiket, seciliEtiketAyarla] = useState<string | null>(null);
+  const [filtreDegisti, filtreDegistiAyarla] = useState(false);
   const hash = useSyncExternalStore(hashAboneOl, anlikHashAl, sunucuHashAl);
   const slug = hashdenSlugCikar(hash);
   const yazi = slug ? blogYazisiBul(slug) : undefined;
+  const gorunenYazilar =
+    seciliEtiket === null
+      ? blogYazilari
+      : blogYazilari.filter((blogYazisi) =>
+          blogYazisi.etiketler.includes(seciliEtiket),
+        );
+
+  const etiketSec = (etiket: string | null) => {
+    seciliEtiketAyarla(etiket);
+    filtreDegistiAyarla(true);
+  };
 
   const kapat = () => {
     const kapananSlug = yazi?.slug;
@@ -111,23 +129,32 @@ export default function Blog() {
           <p className={durumMetniSiniflari}>Henüz yazı eklenmemiş.</p>
         </div>
       ) : (
-        <motion.div
-          variants={izgaraVaryantlari}
-          initial="gizli"
-          whileInView="gorunur"
-          viewport={{ once: true }}
-          className={izgaraSiniflari}
-        >
-          {blogYazilari.map((blogYazisi) => (
-            <motion.div
-              key={blogYazisi.slug}
-              variants={kartVaryantlari}
-              className={kartSarmalayiciSiniflari}
-            >
-              <BlogKarti yazi={blogYazisi} />
-            </motion.div>
-          ))}
-        </motion.div>
+        <>
+          <BlogEtiketFiltresi
+            etiketler={tumEtiketler}
+            seciliEtiket={seciliEtiket}
+            onSec={etiketSec}
+          />
+          <motion.div
+            key={seciliEtiket === null ? "tumu" : `etiket:${seciliEtiket}`}
+            variants={izgaraVaryantlari}
+            initial="gizli"
+            animate={filtreDegisti ? "gorunur" : undefined}
+            whileInView={filtreDegisti ? undefined : "gorunur"}
+            viewport={{ once: true }}
+            className={izgaraSiniflari}
+          >
+            {gorunenYazilar.map((blogYazisi) => (
+              <motion.div
+                key={blogYazisi.slug}
+                variants={kartVaryantlari}
+                className={kartSarmalayiciSiniflari}
+              >
+                <BlogKarti yazi={blogYazisi} />
+              </motion.div>
+            ))}
+          </motion.div>
+        </>
       )}
 
       {yazi ? (
