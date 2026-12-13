@@ -38,3 +38,4 @@ Kişisel portföy web sitesi (blog bölümü dahil).
   `https://ornek.invalid`).
 - Yayın/deploy yapılmaz.
 - `main`'e doğrudan push yapılmaz; değişiklik iş dalından PR ile, CI yeşilken birleşir.
+- Otomatik birleştirme: main kural setiyle korunur; ci zorunlu kontroldür.
