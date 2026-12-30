@@ -1,4 +1,4 @@
-import { Suspense, lazy, useState, useSyncExternalStore } from "react";
+import { Suspense, lazy, useEffect, useState, useSyncExternalStore } from "react";
 import { motion } from "framer-motion";
 import { blogYazilari, blogYazisiBul } from "../../data/blog";
 import Bolum from "../ui/Bolum";
@@ -95,6 +95,51 @@ export default function Blog() {
       : blogYazilari.filter((blogYazisi) =>
           blogYazisi.etiketler.includes(seciliEtiket),
         );
+
+  // Tarayıcı #blog hedefini React bölümü eklemeden arar; üstteki #projeler
+  // yüklenince boyu değiştiği için doğrudan açılışta onu izleyip #blog'a kaydırırız.
+  useEffect(() => {
+    if (window.location.hash !== "#blog") {
+      return;
+    }
+
+    const gezinme = performance.getEntriesByType("navigation")[0] as
+      | PerformanceNavigationTiming
+      | undefined;
+    if (gezinme?.type !== "navigate") {
+      return;
+    }
+
+    const blog = document.getElementById("blog");
+    const projeler = document.getElementById("projeler");
+    if (!blog || !projeler) {
+      return;
+    }
+
+    const denetleyici = new AbortController();
+    const gozlemci = new ResizeObserver(() => {
+      blog.scrollIntoView();
+      if (!projeler.querySelector("[aria-busy='true']")) {
+        birak();
+      }
+    });
+
+    function birak() {
+      gozlemci.disconnect();
+      denetleyici.abort();
+    }
+
+    const olaylar = ["wheel", "touchstart", "pointerdown", "keydown"] as const;
+    for (const olay of olaylar) {
+      window.addEventListener(olay, birak, {
+        passive: true,
+        signal: denetleyici.signal,
+      });
+    }
+
+    gozlemci.observe(projeler);
+    return birak;
+  }, []);
 
   const etiketSec = (etiket: string | null) => {
     seciliEtiketAyarla(etiket);
